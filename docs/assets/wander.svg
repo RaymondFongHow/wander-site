@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 535 90" fill="none" role="img" aria-label="Wander">
+  <g stroke="#fff5da" stroke-width="6.4" stroke-linejoin="bevel">
+    <path d="M0 0 26 85 49 20 72 85 98 0M100 85 138 0 176 85M198 85V0l61 85V0"/>
+    <path d="M292 85V0M290 3h24a39.5 39.5 0 0 1 0 79h-24M439 3h-56v79h56M383 41h47"/>
+    <path d="M466 85V3h32a21.5 21.5 0 0 1 0 43h-32M494 45l32 40"/>
+  </g>
+  <circle cx="138" cy="60" r="10.8" fill="#ffbc68"/>
+  <path stroke="#ffbc68" stroke-width="2.25" d="M121 73h34m-31 5h28m-25 5h22"/>
+</svg>

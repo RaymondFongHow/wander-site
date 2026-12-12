@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06162d">
+  <title>Project Wander — Rivermouth</title>
+  <meta name="description" content="Explore Rivermouth on foot, by bicycle or by rail. Take photographs as the light changes in Project Wander, an open-world city exploration game.">
+  <meta property="og:title" content="Project Wander — Rivermouth">
+  <meta property="og:description" content="Spend a day exploring a city on the inland sea. Watch the gameplay trailer and browse photographs taken in Rivermouth.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://wander.raymondfonghow.com/assets/rivermouth.jpg">
+  <meta property="og:image:alt" content="Sky Wheel on the waterfront in Rivermouth at dawn">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="contract" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+  </svg>
+
+  <main class="home">
+    <div class="skyline" aria-hidden="true">
+      <img src="./assets/lake/dawn.webp" fetchpriority="high" alt="">
+      <video id="lake" muted loop playsinline disablepictureinpicture preload="none"></video>
+    </div>
+
+    <div class="title-screen">
+      <h1><span>Project</span><img src="./assets/wander.svg" alt="Wander" width="535" height="90"></h1>
+      <nav aria-label="Main menu" id="menu">
+        <a href="#trailer" class="selected">Watch trailer</a>
+        <a href="#about">About the game</a>
+        <a href="#album">Photo album</a>
+        <a href="#controls">Controls</a>
+        <a href="#downloads">Release info</a>
+        <a href="#credits">Credits</a>
+        <svg id="cursor" viewBox="0 0 36 14" fill="none" aria-hidden="true">
+          <path stroke="currentColor" stroke-width="2.7" d="M0 7h36"/>
+          <circle fill="#162e47" stroke="currentColor" stroke-width="3" cx="25" cy="7" r="4.85"/>
+        </svg>
+      </nav>
+    </div>
+
+    <div class="utilities" role="group" aria-label="Scene settings">
+      <button id="music" type="button" aria-label="Title music" aria-pressed="false">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="music-label">Music off</span>
+      </button>
+      <button id="motion" type="button" title="Pause scene" aria-label="Pause scene">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16" stroke-width="3"/></svg>
+      </button>
+      <button id="fullscreen" type="button" title="Enter fullscreen" aria-label="Enter fullscreen" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+      </button>
+    </div>
+    <audio id="score" loop preload="none" src="./assets/glass-water.m4a"></audio>
+    <p role="status" id="notice"></p>
+
+    <footer>
+      <div class="hints" aria-hidden="true">
+        <span><kbd>↑ &nbsp;↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Select</span>
+      </div>
+      <div class="place">
+        <svg viewBox="0 0 30 26" aria-hidden="true">
+          <circle cx="15" cy="7" r="6" fill="currentColor"/>
+          <path stroke="currentColor" stroke-width="2" d="M1 15h28M5 20h20M9 25h12"/>
+        </svg>
+        Rivermouth
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="panel" aria-labelledby="page-title">
+    <div class="page">
+      <header>
+        <button type="button" id="back" class="back">
+          <svg class="icon flip" aria-hidden="true"><use href="#arrow"/></svg>
+          <span>Back</span>
+        </button>
+        <h2 id="page-title"></h2>
+        <span id="tag" class="label"></span>
+      </header>
+
+      <section id="trailer" hidden>
+        <video controls playsinline preload="none" poster="./assets/lake/dawn.webp" aria-label="Project Wander gameplay trailer" src="./assets/trailer.mp4" aria-describedby="film-description">
+          <track kind="captions" src="./assets/trailer.vtt" srclang="en" label="English">
+        </video>
+        <p class="sr-only" id="film-description">An aircraft touches down in Rivermouth. A train runs from the airport to the city. A cyclist crosses the river. The view moves through a glasshouse to a lighthouse at sunset. Hotel lights come on under the moon. Instrumental music and city sounds accompany the film.</p>
+        <div class="caption">
+          <span>In-engine footage · Rivermouth</span>
+          <a href="./assets/trailer.mp4" target="_blank" rel="noopener">Open video ↗</a>
+        </div>
+      </section>
+
+      <section id="about" hidden>
+        <div class="story">
+          <div>
+            <h3>A day in Rivermouth</h3>
+            <p>You arrive at Gate B2. Beyond the terminal, the Sky Line runs all the way south to Ridgemont. Get off wherever you like.</p>
+            <p>Follow the river on foot, rent a bicycle or take a seat in a café. There’s no list of things to do. If you hear music down a side street, you can always change your plans.</p>
+            <p>Bring up your camera to set the focal length, exposure and film. Keep your photos in the album or hang a few on the wall at the Switchyard gallery.</p>
+          </div>
+          <figure>
+            <img id="light-preview" src="./assets/lake/dawn.webp" width="2560" height="1440" alt="Sky Wheel and the lakefront at dawn">
+            <figcaption>
+              <label for="time">Lakefront light</label>
+              <output for="time" id="hour">Dawn</output>
+            </figcaption>
+            <input type="range" min="0" max="5" value="0" id="time" aria-valuetext="Dawn">
+          </figure>
+        </div>
+      </section>
+
+      <section id="album" hidden>
+        <div id="photos" aria-label="In-game photographs"></div>
+        <div class="paging">
+          <button type="button" data-page="-1"><svg class="icon flip" aria-hidden="true"><use href="#arrow"/></svg> Previous</button>
+          <span id="position" aria-live="polite"></span>
+          <button type="button" data-page="1">Next <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+      <section id="viewer" hidden>
+        <img id="full-photo" alt="">
+        <div class="paging">
+          <button type="button" data-step="-1"><svg class="icon flip" aria-hidden="true"><use href="#arrow"/></svg> Previous</button>
+          <span id="photo-label" aria-live="polite"></span>
+          <button type="button" data-step="1">Next <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+
+      <section id="controls" hidden>
+        <fieldset>
+          <legend class="sr-only">Control layout</legend>
+          <label><input type="radio" name="device" value="1" checked><span>Keyboard &amp; mouse</span></label>
+          <label><input type="radio" name="device" value="2"><span>DualSense</span></label>
+          <label><input type="radio" name="device" value="3"><span>8BitDo Ultimate 2</span></label>
+        </fieldset>
+        <div id="bindings"></div>
+      </section>
+
+      <section id="downloads" hidden>
+        <div class="story">
+          <div>
+            <h3 id="release-title">In development</h3>
+            <p id="release-note">Project Wander is in development for Windows and Apple silicon Macs. There’s no public download yet.</p>
+            <p id="release-follow">For new builds, follow the <a href="https://github.com/RaymondFongHow/wander-site/releases.atom">release feed</a> in your RSS reader.</p>
+            <div id="builds"></div>
+          </div>
+          <img src="./assets/images/terminal.webp" loading="lazy" width="2000" height="1125" alt="An aircraft beyond the terminal windows at sunset">
+        </div>
+      </section>
+
+      <section id="credits" hidden>
+        <img src="./assets/wander.svg" width="535" height="90" alt="Wander">
+        <dl>
+          <dt>Created by</dt><dd><a href="https://raymondfonghow.com">raymondfonghow.com ↗</a></dd>
+          <dt>City</dt><dd>Rivermouth, an original city on the inland sea</dd>
+          <dt>Music</dt><dd>Glass Water, performed by the game engine</dd>
+          <dt>Engine</dt><dd>Project Wander &nbsp; / &nbsp; C++ &nbsp; + &nbsp; OpenGL &nbsp; + &nbsp; SDL 3</dd>
+          <dt>Typeface</dt><dd><a href="./assets/Barlow-OFL.txt">Barlow by Jeremy Tribby</a></dd>
+        </dl>
+      </section>
+    </div>
+  </dialog>
+
+  <noscript>
+    <style>.utilities,.hints,#menu{display:none}</style>
+    <div class="fallback">
+      <p>Explore Rivermouth on foot, by bicycle or by rail in Project Wander. The game is in development for Windows and macOS.</p>
+      <a href="./assets/trailer.mp4">Watch the trailer</a>
+      <p>Enable JavaScript for the interactive menu and photo album.</p>
+    </div>
+  </noscript>
+</body>
+</html>
