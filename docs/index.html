@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./site.js"></script>
+  <link rel="stylesheet" href="./style.css?v=1.3.1">
+  <script defer src="./site.js?v=1.3.1"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -34,11 +34,11 @@
     <div class="title-screen">
       <h1><span>Project</span><img src="./assets/wander.svg" alt="Wander" width="535" height="90"></h1>
       <nav aria-label="Main menu" id="menu">
-        <a href="#trailer" class="selected">Watch trailer</a>
+        <a href="#downloads" class="selected">Downloads</a>
+        <a href="#trailer">Watch trailer</a>
         <a href="#about">About the game</a>
         <a href="#album">Photo album</a>
         <a href="#controls">Controls</a>
-        <a href="#downloads">Release info</a>
         <a href="#credits">Credits</a>
         <svg id="cursor" viewBox="0 0 36 14" fill="none" aria-hidden="true">
           <path stroke="currentColor" stroke-width="2.7" d="M0 7h36"/>
@@ -146,15 +146,52 @@
       </section>
 
       <section id="downloads" hidden>
-        <div class="story">
-          <div>
-            <h3 id="release-title">In development</h3>
-            <p id="release-note">Project Wander is in development for Windows and Apple silicon Macs. There’s no public download yet.</p>
-            <p id="release-follow">For new builds, follow the <a href="https://github.com/RaymondFongHow/wander-site/releases.atom">release feed</a> in your RSS reader.</p>
-            <div id="builds"></div>
-          </div>
-          <img src="./assets/images/terminal.webp" loading="lazy" width="2000" height="1125" alt="An aircraft beyond the terminal windows at sunset">
+        <p class="release-version">Project Wander <span>1.3.1 preview</span></p>
+        <div id="builds">
+          <article>
+            <h3>macOS</h3>
+            <p class="requirements">Apple silicon · macOS 12 or later</p>
+            <a class="package" href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.3.1/Project-Wander-1.3.1-macOS-arm64.dmg" aria-label="Download the macOS DMG, 4.01 MB">
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+              Download DMG <small>4.01 MB</small>
+            </a>
+            <p>This build hasn’t been notarized by Apple. Verify the checksum below, open the DMG and drag <strong>Project Wander</strong> into <strong>Applications</strong>.</p>
+            <details>
+              <summary>Verify the DMG</summary>
+              <p>In Terminal, type <code>shasum -a 256</code> followed by a space. Drag the DMG into Terminal and press Return. Compare the result with this SHA-256.</p>
+              <code class="digest">56f52c068a62d1e31730341c81bc5df127659119642be7144264bade84a447ce</code>
+            </details>
+          </article>
+          <article>
+            <h3>Windows</h3>
+            <p class="requirements">64-bit Windows (x64) · OpenGL 3.3</p>
+            <a class="package" href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.3.1/ProjectWander.exe" aria-label="Download the Windows EXE, 8.26 MB">
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+              Download EXE <small>8.26 MB</small>
+            </a>
+            <p>Save <strong>ProjectWander.exe</strong> in a folder you can write to and open it there. The game saves photos and settings beside the EXE.</p>
+            <p class="build-note">This unsigned build has not been tested on Windows.</p>
+            <details>
+              <summary>Verify the EXE</summary>
+              <p>In PowerShell, type <code>Get-FileHash -Algorithm SHA256</code> followed by a space. Drag the EXE into the window and press Enter. Compare the hash with this SHA-256.</p>
+              <code class="digest">32b1cab40de1e89aa8921d9be35bb4469a82efd94a80865b0b88a0cf79fd320d</code>
+            </details>
+          </article>
         </div>
+        <div class="mac-guide">
+          <h3>If macOS can’t verify the developer</h3>
+          <ol>
+            <li>Open <strong>Project Wander</strong> from Applications. If macOS can’t verify the app or the DMG, dismiss the warning.</li>
+            <li>Only continue if you trust the source and the DMG checksum matches. Go to <strong>System Settings → Privacy &amp; Security</strong> and scroll to <strong>Security</strong>.</li>
+            <li>Next to the blocked Project Wander file, choose <strong>Open Anyway</strong>. Authenticate if asked, then confirm <strong>Open</strong>. The exception applies only to this app.</li>
+          </ol>
+          <p>On macOS 12, look in <strong>System Preferences → Security &amp; Privacy → General</strong>. If the file is damaged, flagged as malware or has a different checksum, stop. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple’s safety guide ↗</a></p>
+        </div>
+        <nav class="release-links" aria-label="Release resources">
+          <a href="https://github.com/RaymondFongHow/wander-site/releases/tag/v1.3.1">Release notes ↗</a>
+          <a href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.3.1/Windows-Notices.txt">Windows licenses</a>
+          <a href="https://github.com/RaymondFongHow/wander-site/releases.atom">Release feed</a>
+        </nav>
       </section>
 
       <section id="credits" hidden>
@@ -171,12 +208,11 @@
   </dialog>
 
   <noscript>
-    <style>.utilities,.hints,#menu{display:none}</style>
-    <div class="fallback">
-      <p>Explore Rivermouth on foot, by bicycle or by rail in Project Wander. The game is in development for Windows and macOS.</p>
-      <a href="./assets/trailer.mp4">Watch the trailer</a>
-      <p>Enable JavaScript for the interactive menu and photo album.</p>
-    </div>
+    <style>
+      .home, #panel header { display: none }
+      #panel, #downloads[hidden] { display: block !important; position: static; height: auto }
+    </style>
+    <p class="fallback"><a href="./assets/trailer.mp4">Watch the trailer</a> · Enable JavaScript for the main menu and photo album.</p>
   </noscript>
 </body>
 </html>

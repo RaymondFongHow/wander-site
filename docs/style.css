@@ -163,7 +163,7 @@ kbd { text-transform: uppercase; font-size: .88em; letter-spacing: .08em; color:
   gap: .95em;
 }
 .place svg { color: var(--sun); width: 1.62em }
-.fallback { position: absolute; left: var(--gutter); top: 58%; width: min(430px, 80%); color: var(--pearl); background: #06162dee; padding: 1em }
+.fallback { padding: 0 6vw 4vh; color: var(--mist); background: var(--ink) }
 .fallback a { display: inline-block; color: var(--sun); margin-block: 1em }
 
 /* Each menu destination is a full-screen, keyboard-navigable page. */
@@ -187,7 +187,7 @@ header { border-bottom: 2px solid var(--line); padding-bottom: 2.5vh; margin-bot
 h2 { font-weight: 300; letter-spacing: -.02em; order: -1; font-size: clamp(32px, min(4.4vw,6vh), 62px); line-height: 1.15; margin-right: auto }
 .label, dt { font-weight: 500; text-transform: uppercase; letter-spacing: .13em; font-size: .83rem; color: var(--aqua) }
 .back { order: 1; color: var(--mist); padding-left: 1.2em }
-#panel[data-view="controls"] header { position: sticky; top: -4vh; z-index: 1; background-color: var(--ink) }
+#panel:is([data-view="controls"],[data-view="downloads"]) header { position: sticky; top: -4vh; z-index: 1; background-color: var(--ink) }
 section { animation: rise .3s ease both }
 #trailer, #viewer { width: min(100%, 123vh); margin-inline: auto }
 #trailer video, #full-photo { width: 100%; aspect-ratio: 16/9; object-fit: contain; background-color: #041023 }
@@ -200,8 +200,47 @@ h3 { font-weight: 300; color: var(--sun); font-size: clamp(28px, 2.7vw, 44px); l
 figcaption { margin-top: .75em; color: var(--mist) }
 output { color: var(--sun) }
 #time { width: 100%; margin: 6px 0 0; height: 40px; accent-color: var(--sun); cursor: pointer }
-#builds a { margin-top: 1em; display: flex; gap: .65em; align-items: center; width: fit-content; padding: .7em 1em; background: var(--sun); color: var(--ink); text-decoration: none }
-#builds a:hover { background: var(--pearl) }
+/* Release files live on GitHub Releases, separate from the Pages deployment. */
+#downloads { color: #c2d8e9; font-size: clamp(17px, 1.34vw, 21px); line-height: 1.5 }
+#downloads strong { color: var(--ice); font-weight: 500 }
+.release-version { display: flex; align-items: center; gap: .75em; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; font-size: .8em; margin-bottom: 1.4em }
+.release-version span, .mac-guide a, .release-links a:hover { color: var(--aqua) }
+#builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7% }
+#builds h3 { color: var(--pearl); margin-bottom: .14em }
+.requirements, .build-note { font-size: .92em; color: var(--mist) }
+.build-note { margin-top: .5em }
+.package {
+  display: flex;
+  align-items: center;
+  gap: .72em;
+  margin: 1em 0;
+  padding: .78em 1.1em;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+.package:hover { background: var(--pearl); color: var(--ink) }
+.package small { margin-left: auto; font-size: .82em; color: #253552 }
+#builds details { margin-top: .34em; font-size: .91em }
+#builds summary { cursor: pointer; color: var(--sun); padding: .6em 0; width: fit-content }
+#builds code { font-size: .91em; overflow-wrap: anywhere; color: var(--pearl) }
+#builds .digest { display: block; padding: .9em; margin-top: .72em; background: #06162d; user-select: all }
+.mac-guide { margin-top: 1.25em; border-top: 1px solid var(--line); padding-block: 1.55em }
+.mac-guide h3 { font-size: clamp(25px, 2.1vw, 34px); color: var(--pearl) }
+.mac-guide ol { padding-left: 1.36em; margin-block: 1em }
+.mac-guide li { padding-left: .3em; margin-top: .52em }
+.mac-guide li::marker { color: var(--sun) }
+.mac-guide p { font-size: .91em; color: var(--mist) }
+.mac-guide a { display: inline-block }
+.release-links { display: flex; gap: .4em 1.7em; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 1.2em; font-size: .88em }
+.release-links a { color: var(--sun); text-decoration: none; padding-block: .35em }
+@media (max-width: 730px) {
+  #builds { grid-template-columns: minmax(0, 1fr); gap: 1.4em }
+  #builds article + article { border-top: 1px solid var(--line); padding-top: 1.6em }
+  .mac-guide { margin-top: 1em }
+}
 
 /* Three-by-two contact sheet, matching the in-game photo album. */
 #album { max-width: min(100%, 157vh); margin-inline: auto }
@@ -264,7 +303,7 @@ output { color: var(--sun) }
 @media (max-width: 540px) {
   dialog { padding: max(3vh, env(safe-area-inset-top)) 5vw max(4vh, env(safe-area-inset-bottom)) }
   .back { padding-left: 0 }
-  #panel[data-view="controls"] header { top: -3vh }
+  #panel:is([data-view="controls"],[data-view="downloads"]) header { top: -3vh }
   header { margin-bottom: 3vh }
   .photo { font-size: clamp(12px,3.6vw,16px); border-width: 2px }
   .photo span { padding: .32em .46em }
@@ -275,7 +314,6 @@ output { color: var(--sun) }
   #photo-label { font-size: 14px }
   .paging button { gap: .3em }
   #trailer, #viewer { margin-block: 14vh }
-  .fallback { top: 43% }
 }
 @media (max-height: 550px) and (orientation: landscape) {
   :root { --gutter: 7vw }

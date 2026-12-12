@@ -1,8 +1,5 @@
 'use strict';
 
-// Publish the files as GitHub Release assets first. See README for the format.
-const release = null;
-
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const menu = $$('#menu a');
@@ -241,20 +238,6 @@ function showControls() {
 }
 $('#controls fieldset').onchange = showControls;
 
-function showDownloads({version, notes, files}) {
-  $('#menu a[href="#downloads"]').textContent = 'Downloads';
-  $('#release-title').textContent = 'Project Wander ' + version;
-  $('#release-note').textContent = notes;
-  for (const {platform, size, url} of files) {
-    const link = document.createElement('a');
-    link.href = url;
-    link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#download"/></svg>';
-    link.append(platform + ' · ' + size);
-    $('#builds').append(link);
-  }
-}
-if (release) showDownloads(release);
-
 // Keep deep links on the same static file and let the browser handle history.
 const pages = {
   trailer: ['Gameplay trailer', 'Rivermouth / Film'],
@@ -262,7 +245,7 @@ const pages = {
   album: ['Photo album', 'In-game photography'],
   viewer: ['Photo album', 'In-game photography'],
   controls: ['Controls', 'Field guide'],
-  downloads: [release ? 'Downloads' : 'Release info', 'Project / Wander'],
+  downloads: ['Downloads', 'Project / Wander'],
   credits: ['Credits', 'Project / Wander']
 };
 function visit(hash) {

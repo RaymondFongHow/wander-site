@@ -1,8 +1,8 @@
 # Project Wander · Rivermouth
 
-A game website built around the view from the lake. The menu opens a 34-second trailer, a guide to the city, an interactive photo album, controls, release information and credits.
+A game website built around the view from the lake. The menu opens a 34-second trailer, a guide to the city, an interactive photo album, controls, game downloads and credits.
 
-The static site lives in [docs](docs). It needs no build step, external services or package installation. Game code, installers and player profiles stay outside the website.
+The static site lives in [docs](docs). It needs no build step or package installation. GitHub Releases hosts the game downloads separately. The website repository contains no game source or player profiles.
 
 ## Publish on GitHub Pages
 
@@ -23,25 +23,12 @@ From this repository, run `python3 -m http.server 8080 --bind 127.0.0.1 --direct
 
 ## Publish a build
 
-Until a build is available, **Release info** displays a development notice. To add downloads, attach the distributable game packages to a [GitHub Release](https://github.com/RaymondFongHow/wander-site/releases). Keep installers out of the Pages folder. Test the asset links signed out.
+[Downloads](https://wander.raymondfonghow.com/#downloads) links directly to versioned assets on [GitHub Releases](https://github.com/RaymondFongHow/wander-site/releases). The 1.3.1 preview includes a macOS 12+ Apple silicon disk image and a portable Windows x64 executable with SDL 3.2.28 linked statically.
 
-Replace `const release = null` at the top of [site.js](docs/site.js) with the actual version, notes, file sizes and public download links. The following values are illustrative. Include only platforms that have shipped.
-
-```js
-const release = {
-  version: 'v1.0.0',
-  notes: 'Extract the ZIP before starting the game.',
-  files: [
-    {
-      platform: 'Windows x64',
-      size: '45 MB',
-      url: 'https://github.com/RaymondFongHow/wander-site/releases/download/v1.0.0/Wander-Windows.zip'
-    }
-  ]
-};
-```
-
-Commit that change to main. The **Release info** menu item becomes **Downloads** at the same address. Update the fallback text in [index.html](docs/index.html) for visitors with scripting disabled.
+1. Prepare the distributable packages, license notices and a `SHA256SUMS.txt` file. Keep binaries out of the Pages folder. Use a new release tag for each build so older links stay valid.
+2. Attach the files to a release in this repository. State which platforms were tested and whether the builds are signed or notarized.
+3. In the `#downloads` section of [index.html](docs/index.html), update the version, links, sizes, accessibility labels, SHA-256 values and instructions. The same markup serves visitors with scripting disabled.
+4. Test the versioned links signed out. Compare the downloaded files with the original checksums and confirm that [the Mac instructions](https://support.apple.com/en-us/102445) still apply. Check the deployed page on desktop and mobile.
 
 ## Media and type
 
