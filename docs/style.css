@@ -201,9 +201,15 @@ figcaption { margin-top: .75em; color: var(--mist) }
 output { color: var(--sun) }
 #time { width: 100%; margin: 6px 0 0; height: 40px; accent-color: var(--sun); cursor: pointer }
 /* Release files live on GitHub Releases, separate from the Pages deployment. */
+/* Keep browser fragment scrolling from tucking the build number under the sticky header. */
+#downloads, #devlog { scroll-margin-top: max(160px, 24vh) }
 #downloads { color: #c2d8e9; font-size: clamp(17px, 1.34vw, 21px); line-height: 1.5 }
 #downloads strong { color: var(--ice); font-weight: 500 }
-.release-version { display: flex; align-items: center; gap: .75em; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; font-size: .8em; margin-bottom: 1.4em }
+.release-version { display: flex; flex-wrap: wrap; align-items: center; gap: .4em 1.4em; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; font-size: .83em; margin-bottom: 1.4em }
+.release-version time { color: var(--mist) }
+.release-version a { display: inline-flex; align-items: center; gap: .55em; margin-left: auto; font-size: 1.12em; letter-spacing: normal; text-transform: none; text-decoration: none }
+.release-version a, .file-pair a { color: var(--sun) }
+.release-version a:hover, .file-pair a:hover { color: var(--aqua); text-decoration: underline }
 .release-version span, .mac-guide a, .release-links a:hover { color: var(--aqua) }
 #builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7% }
 #builds h3 { color: var(--pearl); margin-bottom: .14em }
@@ -223,7 +229,11 @@ output { color: var(--sun) }
 }
 .package:hover { background: var(--pearl); color: var(--ink) }
 .package small { margin-left: auto; font-size: .82em; color: #253552 }
+.file-pair { display: flex; flex-wrap: wrap; gap: 0 1.35em; margin-top: .55em; font-size: .93em }
+.file-pair a { display: inline-flex; align-items: center; gap: .45em; padding: .4em 0 }
+.file-pair small { color: var(--mist); font-size: .88em }
 #builds details { margin-top: .34em; font-size: .91em }
+#builds details :is(p,code.digest) + p { margin-top: .8em }
 #builds summary { cursor: pointer; color: var(--sun); padding: .6em 0; width: fit-content }
 #builds code { font-size: .91em; overflow-wrap: anywhere; color: var(--pearl) }
 #builds .digest { display: block; padding: .9em; margin-top: .72em; background: #06162d; user-select: all }
@@ -237,6 +247,8 @@ output { color: var(--sun) }
 .release-links { display: flex; gap: .4em 1.7em; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 1.2em; font-size: .88em }
 .release-links a { color: var(--sun); text-decoration: none; padding-block: .35em }
 @media (max-width: 730px) {
+  .release-version { display: grid; grid-template-columns: auto 1fr; column-gap: 1em; align-items: baseline }
+  .release-version a { margin-left: 0 }
   #builds { grid-template-columns: minmax(0, 1fr); gap: 1.4em }
   #builds article + article { border-top: 1px solid var(--line); padding-top: 1.6em }
   .mac-guide { margin-top: 1em }

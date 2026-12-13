@@ -213,7 +213,9 @@ const controls = {
     ['Frame a photo', 'Mouse', 'Right stick', 'Right stick'],
     ['Focal length', 'Wheel or Q / E', 'L1 / R1', 'LB / RB'],
     ['Exposure', '↑ / ↓', 'D-pad up / down', 'D-pad up / down'],
-    ['Film', 'F', 'Square', 'X'],
+    ['Aperture', 'Alt / Option + ↑ ↓', 'L2 + D-pad ↑ ↓', 'LT + D-pad ↑ ↓'],
+    ['Focus distance', 'Alt / Option + ← →', 'L2 + D-pad ← →', 'LT + D-pad ← →'],
+    ['Filter (if equipped)', 'F', 'Square', 'X'],
     ['Grid', 'G', 'D-pad left', 'D-pad left'],
     ['Reset camera', 'R', 'D-pad right', 'D-pad right'],
     ['Take photo', 'Click or Enter', 'R2', 'RT']

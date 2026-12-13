@@ -23,16 +23,16 @@ From this repository, run `python3 -m http.server 8080 --bind 127.0.0.1 --direct
 
 ## Publish a build
 
-[Downloads](https://wander.raymondfonghow.com/#downloads) links directly to versioned assets on [GitHub Releases](https://github.com/RaymondFongHow/wander-site/releases). The 1.3.1 preview includes a macOS 12+ Apple silicon disk image and a portable Windows x64 executable with SDL 3.2.28 linked statically.
+[Downloads](https://wander.raymondfonghow.com/#downloads) links directly to versioned assets on [GitHub Releases](https://github.com/RaymondFongHow/wander-site/releases). The 1.5.1 preview (build 151) includes a macOS 12+ Apple silicon disk image and a portable Windows x64 ZIP. The Windows executable requires the matching SDL3.dll. The ZIP includes both, plus instructions and notices. The two separate downloads match the files inside the ZIP.
 
-1. Prepare the distributable packages, license notices and a `SHA256SUMS.txt` file. Keep binaries out of the Pages folder. Use a new release tag for each build so older links stay valid.
+1. Verify the game release against its checksums, version and build records. Check the archive inventory for permitted files and confirm the EXE matches the Windows test report. Prepare the distributable packages, license notices and a `SHA256SUMS.txt` file. Keep binaries out of the Pages folder. Use a new release tag for each build so older links stay valid.
 2. Attach the files to a release in this repository. State which platforms were tested and whether the builds are signed or notarized.
 3. In the `#downloads` section of [index.html](docs/index.html), update the version, links, sizes, accessibility labels, SHA-256 values and instructions. The same markup serves visitors with scripting disabled.
 4. Add an entry to the developer log. Test the versioned links signed out. Compare the downloaded files with the original checksums and confirm that [the Mac instructions](https://support.apple.com/en-us/102445) still apply. Check the deployed page on desktop and mobile.
 
 ## Keep the developer log current
 
-The [developer log](https://wander.raymondfonghow.com/#devlog) is a curated history of builds and experiments. Dates follow the game repository’s records in Eastern time. Some builds were internal milestones.
+The [developer log](https://wander.raymondfonghow.com/#devlog) is a curated history of builds and experiments. Dates use Eastern time, following the release date where available and the development record for internal milestones.
 
 For each new build, check the changes and test results since the previous entry. Write a short account of what changed for players and how it was checked. Leave out private links, local paths and spoilers.
 

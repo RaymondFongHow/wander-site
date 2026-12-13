@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=devlog1">
-  <script defer src="./site.js?v=devlog1"></script>
+  <link rel="stylesheet" href="./style.css?v=151">
+  <script defer src="./site.js?v=151"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -107,7 +107,7 @@
             <h3>A day in Rivermouth</h3>
             <p>You arrive at Gate B2. Beyond the terminal, the Sky Line runs all the way south to Ridgemont. Get off wherever you like.</p>
             <p>Follow the river on foot, rent a bicycle or take a seat in a café. There’s no list of things to do. If you hear music down a side street, you can always change your plans.</p>
-            <p>Bring up your camera to set the focal length, exposure and film. Keep your photos in the album or hang a few on the wall at the Switchyard gallery.</p>
+            <p>Set your camera’s focal length, aperture and focus. Keep your photos in the album or hang a few on the wall at the Switchyard gallery.</p>
           </div>
           <figure>
             <img id="light-preview" src="./assets/lake/dawn.webp" width="2560" height="1440" alt="Sky Wheel and the lakefront at dawn">
@@ -148,35 +148,58 @@
       </section>
 
       <section id="downloads" hidden>
-        <p class="release-version">Project Wander <span>1.3.1 preview</span></p>
+        <div class="release-version">
+          <span>1.5.1 preview</span> Build 151
+          <time datetime="2026-12-13">13 Dec 2026</time>
+          <a href="#devlog/1.5.1">What’s new <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
         <div id="builds">
           <article>
             <h3>macOS</h3>
             <p class="requirements">Apple silicon · macOS 12 or later</p>
-            <a class="package" href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.3.1/Project-Wander-1.3.1-macOS-arm64.dmg" aria-label="Download the macOS DMG, 4.01 MB">
+            <a class="package" href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.5.1/Project-Wander-1.5.1-macOS-arm64.dmg" aria-label="Download the macOS DMG, 23.89 MB">
               <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
-              Download DMG <small>4.01 MB</small>
+              Download DMG <small>23.89 MB</small>
             </a>
-            <p>This build hasn’t been notarized by Apple. Verify the checksum below, open the DMG and drag <strong>Project Wander</strong> into <strong>Applications</strong>.</p>
+            <p>Quit the game before updating. Check the download, open the DMG and drag <strong>Project Wander</strong> into <strong>Applications</strong>.</p>
+            <p class="build-note">Apple hasn’t notarized this preview. Gatekeeper flagged the DMG and app as unverified. See the first-launch guide below.</p>
             <details>
               <summary>Verify the DMG</summary>
               <p>In Terminal, type <code>shasum -a 256</code> followed by a space. Drag the DMG into Terminal and press Return. Compare the result with this SHA-256.</p>
-              <code class="digest">56f52c068a62d1e31730341c81bc5df127659119642be7144264bade84a447ce</code>
+              <code class="digest">12f961868fd0e26f0daf268c8cb3c7f44087604ae891c88b2ff1a4b46e87a029</code>
+            </details>
+            <details>
+              <summary>Mac test results</summary>
+              <p>On an M2, the installed app launched twice, saved a walk and a full-resolution photo, and restored both with Continue. The performance test timed out before the full suite finished.</p>
             </details>
           </article>
           <article>
             <h3>Windows</h3>
             <p class="requirements">64-bit Windows (x64) · OpenGL 3.3</p>
-            <a class="package" href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.3.1/ProjectWander.exe" aria-label="Download the Windows EXE, 8.26 MB">
+            <a class="package" href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.5.1/ProjectWander-Windows.zip" aria-label="Download the Windows ZIP including EXE and SDL3.dll, 23.84 MB">
               <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
-              Download EXE <small>8.26 MB</small>
+              Download ZIP <small>23.84 MB</small>
             </a>
-            <p>Save <strong>ProjectWander.exe</strong> in a folder you can write to and open it there. The game saves photos and settings beside the EXE.</p>
-            <p class="build-note">This unsigned build has not been tested on Windows.</p>
+            <p>Extract the entire ZIP. Open <strong>ProjectWander.exe</strong> in the <strong>Wander</strong> folder. Keep <strong>SDL3.dll</strong> beside it. This unsigned build passed 28 Windows checks.</p>
+            <p class="file-pair">
+              <a href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.5.1/ProjectWander.exe">Download EXE <small>37.48 MB</small></a>
+              <a href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.5.1/SDL3.dll">SDL3.dll <small>4.56 MB</small></a>
+            </p>
             <details>
-              <summary>Verify the EXE</summary>
-              <p>In PowerShell, type <code>Get-FileHash -Algorithm SHA256</code> followed by a space. Drag the EXE into the window and press Enter. Compare the hash with this SHA-256.</p>
-              <code class="digest">32b1cab40de1e89aa8921d9be35bb4469a82efd94a80865b0b88a0cf79fd320d</code>
+              <summary>Keep your walk and photos when updating</summary>
+              <p>Quit the game. Extract the ZIP into a new folder you can write to. Before launching, copy your <strong>Photos</strong> folder and any of these files from the old game folder into the new <strong>Wander</strong> folder.</p>
+              <p><code>walk.txt</code>, <code>rivermouth.txt</code>, <code>options.txt</code>, <code>outing.txt</code>, <code>fieldnotes.txt</code>, <code>neighbors.txt</code></p>
+              <p>Keep the originals until you’ve checked your walk and album.</p>
+            </details>
+            <details>
+              <summary>Verify the ZIP, EXE or DLL</summary>
+              <p>In PowerShell, type <code>Get-FileHash -Algorithm SHA256</code> followed by a space. Drag the file into the window and press Enter. Compare the hash for that file below.</p>
+              <p>ProjectWander-Windows.zip</p>
+              <code class="digest">942220b45510f7ccbdc18522e63f5c0dadaa3235599f6637891642f391dbe950</code>
+              <p>ProjectWander.exe</p>
+              <code class="digest">a1d1634e3e680fffc44d88d0209db044fb68f4ef23a9026a6ad4b75d63097643</code>
+              <p>SDL3.dll</p>
+              <code class="digest">24e78de9285bb07dfab3692b5b249f381f4b9cf894cf301c085242fd1a22cdad</code>
             </details>
           </article>
         </div>
@@ -191,13 +214,60 @@
         </div>
         <nav class="release-links" aria-label="Release resources">
           <a href="#devlog">Developer log</a>
-          <a href="https://github.com/RaymondFongHow/wander-site/releases/tag/v1.3.1">Release notes ↗</a>
-          <a href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.3.1/Windows-Notices.txt">Windows licenses</a>
+          <a href="https://github.com/RaymondFongHow/wander-site/releases/tag/v1.5.1">Release notes ↗</a>
+          <a href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.5.1/SHA256SUMS.txt">SHA-256 checksums</a>
+          <a href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.5.1/Windows-Notices.txt">Windows licenses</a>
           <a href="https://github.com/RaymondFongHow/wander-site/releases.atom">Release feed</a>
         </nav>
       </section>
 
       <section id="devlog" hidden>
+        <article id="devlog/1.5.1">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/1.5.1" aria-label="Link to version 1.5.1">1.5.1 <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-13">13 Dec 2026</time>
+            </div>
+            <h3>All 31 stops on the 68</h3>
+            <p>A queue at Kiln Centre could bring the 68 to a standstill. Reversing the route of seven cars cleared the junction. In two test rides, the bus finished its entire 8.4 km loop and let the passenger off at Lockside East.</p>
+            <p>On the train, the approach to North Pier is now part of the performance test under Settings → Display. Build 151 also fixes fullscreen and texture issues on Apple silicon.</p>
+            <a class="log-download" href="#downloads">Get the 1.5.1 preview for Mac or Windows <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <figure>
+            <img src="./assets/images/north-pier-test.jpg" loading="lazy" width="985" height="638" alt="Frame times for three graphics profiles across four scenes, including North Pier">
+            <figcaption>Display settings · One Windows test run</figcaption>
+          </figure>
+        </article>
+        <article id="devlog/1.5.0">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/1.5.0" aria-label="Link to version 1.5.0">1.5.0 <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-12">12 Dec 2026</time>
+            </div>
+            <h3>Focus on the river</h3>
+            <p>Stand beside the railing and open the aperture. You can bring the nearest post into focus, then let it soften as you turn your attention to the towers across the water.</p>
+            <p>The shutter takes four samples per pixel at the same instant, so a passing train stays in place throughout the exposure. New photos use lossless PNG compression. Older pictures still open in the same album.</p>
+          </div>
+          <figure>
+            <img src="./assets/images/photography.jpg" loading="lazy" width="1280" height="1080" alt="Views of the river in daylight and at night with the new focus controls and graphics settings">
+            <figcaption>Rivermouth · Light and depth of field</figcaption>
+          </figure>
+        </article>
+        <article id="devlog/1.4.0">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/1.4.0" aria-label="Link to version 1.4.0">1.4.0 <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-12">12 Dec 2026</time>
+            </div>
+            <h3>A week in Rivermouth</h3>
+            <p>Drop by Azure Coffee at lunch and come back in the afternoon. When we counted the people stopping for lunch nearby one Wednesday, the crowd fell from 93 to 23. The city’s 2,050 residents now have plans for each day of the week.</p>
+            <p>A new walk starts on Friday afternoon. Come Saturday, you can take the 22 to Cadence Hall for the evening concert. The orchestra plays on Thursdays, too.</p>
+          </div>
+          <figure>
+            <img src="./assets/images/cadence.jpg" loading="lazy" width="854" height="480" alt="The orchestra, piano and conductor seen from four seats around the concert hall">
+            <figcaption>Cadence Hall · The evening programme</figcaption>
+          </figure>
+        </article>
         <article id="devlog/1.3.1">
           <div>
             <div class="dateline">
@@ -207,7 +277,6 @@
             <h3>Two planes, one runway</h3>
             <p>In 1.3.0, a second plane could appear on your runway just as you touched down. The airport test missed the overlap. Its clock was out of sync with the opening scene.</p>
             <p>The flights and their engine sounds now follow a revised timetable. The test uses the same clock as your flight and checks both planes 240 times a second. From approach to rollout, all 7,104 checks passed.</p>
-            <a class="log-download" href="#downloads">Get the 1.3.1 preview for Mac or Windows <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <figure>
             <img src="./assets/images/runway.jpg" loading="lazy" width="1028" height="578" alt="Four frames of the clear runway seen over the wing as the plane lands">
