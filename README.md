@@ -1,6 +1,6 @@
 # Project Wander · Rivermouth
 
-A game website built around the view from the lake. The menu opens a 34-second trailer, a guide to the city, an interactive photo album, controls, game downloads, the developer log and credits.
+A game website built around the view from the lake. The menu opens the 25-second trailer *Light and Photography*, a guide to the city, an interactive photo album, controls, game downloads, the developer log and credits.
 
 The static site lives in [docs](docs). It needs no build step or package installation. GitHub Releases hosts the game downloads separately. The website repository contains no game source or player profiles.
 
@@ -40,6 +40,7 @@ Prepend an article in `#devlog` in [index.html](docs/index.html). Give it a perm
 
 ## Media and type
 
-- The lake loop, six daylight views, 12 photographs and trailer were rendered with the Project Wander engine. The developer log pairs current game views with historical notes and includes four frames from the 1.3.1 runway test. The trailer uses scripted in-engine camera paths, city sound effects and the original score *Glass Water*. The loop follows the title camera and blends its seam.
+- The lake loop, six daylight views, 12 photographs and trailer were rendered with the Project Wander engine. The developer log pairs current game views with historical notes and includes four frames from the 1.3.1 runway test. The loop follows the title camera and blends its seam.
+- *Light and Photography* uses the original 720p share copy from Rivermouth 1.5.0, with music from *The Return*. The poster is a frame from the Sky Wheel shot at 17.5 seconds. The title screen plays *Glass Water*.
 - The logo and sun mark adapt the game's own artwork for the web. The menu uses Barlow Light and Regular with Medium accents. The bundled Latin WOFF2 files come from [Fontsource Barlow 5.3.1](https://www.npmjs.com/package/@fontsource/barlow/v/5.3.1), under the [SIL Open Font License 1.1](docs/assets/Barlow-OFL.txt).
 - FFmpeg encoded the video and audio, and libwebp compressed the stills. Visitors need no plugins.
