@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=1.3.1">
-  <script defer src="./site.js?v=1.3.1"></script>
+  <link rel="stylesheet" href="./style.css?v=devlog1">
+  <script defer src="./site.js?v=devlog1"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -23,6 +23,7 @@
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
     <symbol id="contract" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 8 4-4a4.25 4.25 0 0 1 6 6l-4 4M8 10l-4 4a4.25 4.25 0 0 0 6 6l4-4M8 16l8-8"/></symbol>
   </svg>
 
   <main class="home">
@@ -39,6 +40,7 @@
         <a href="#about">About the game</a>
         <a href="#album">Photo album</a>
         <a href="#controls">Controls</a>
+        <a href="#devlog">Developer log</a>
         <a href="#credits">Credits</a>
         <svg id="cursor" viewBox="0 0 36 14" fill="none" aria-hidden="true">
           <path stroke="currentColor" stroke-width="2.7" d="M0 7h36"/>
@@ -188,10 +190,90 @@
           <p>On macOS 12, look in <strong>System Preferences → Security &amp; Privacy → General</strong>. If the file is damaged, flagged as malware or has a different checksum, stop. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple’s safety guide ↗</a></p>
         </div>
         <nav class="release-links" aria-label="Release resources">
+          <a href="#devlog">Developer log</a>
           <a href="https://github.com/RaymondFongHow/wander-site/releases/tag/v1.3.1">Release notes ↗</a>
           <a href="https://github.com/RaymondFongHow/wander-site/releases/download/v1.3.1/Windows-Notices.txt">Windows licenses</a>
           <a href="https://github.com/RaymondFongHow/wander-site/releases.atom">Release feed</a>
         </nav>
+      </section>
+
+      <section id="devlog" hidden>
+        <article id="devlog/1.3.1">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/1.3.1" aria-label="Link to version 1.3.1">1.3.1 <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-12">12 Dec 2026</time>
+            </div>
+            <h3>Two planes, one runway</h3>
+            <p>In 1.3.0, a second plane could appear on your runway just as you touched down. The airport test missed the overlap. Its clock was out of sync with the opening scene.</p>
+            <p>The flights and their engine sounds now follow a revised timetable. The test uses the same clock as your flight and checks both planes 240 times a second. From approach to rollout, all 7,104 checks passed.</p>
+            <a class="log-download" href="#downloads">Get the 1.3.1 preview for Mac or Windows <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <figure>
+            <img src="./assets/images/runway.jpg" loading="lazy" width="1028" height="578" alt="Four frames of the clear runway seen over the wing as the plane lands">
+            <figcaption>Runway test · Approach to rollout</figcaption>
+          </figure>
+        </article>
+        <article id="devlog/1.3.0">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/1.3.0" aria-label="Link to version 1.3.0">1.3.0 <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-12">12 Dec 2026</time>
+            </div>
+            <h3>All the way to Ridgemont</h3>
+            <p>The southbound board at the airport used to read South Park. Now it reads Ridgemont. The Sky Line grew from eight stations to ten, ending a short walk from the campus cloisters and the free recitals at Alder Hall.</p>
+            <p>Underground, a lift connects the Lake and Rose lines at Junction. What happens if you’re mid-conversation when the train reaches your stop? In the test, the train pulled in while the conversation carried on.</p>
+          </div>
+          <figure>
+            <img src="./assets/images/sky-line.webp" loading="lazy" width="2000" height="1125" alt="A blue Sky Line train alongside an elevated platform at night">
+            <figcaption>Sky Line · The airport service</figcaption>
+          </figure>
+        </article>
+        <article id="devlog/1.1.0">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/1.1.0" aria-label="Link to version 1.1.0">1.1.0 <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-12">12 Dec 2026</time>
+            </div>
+            <h3>A window seat into the city</h3>
+            <p>The first walk used to start downtown. This build put you on a flight arriving at Gate B2. An amber line led from Arrivals, up the ramp and across the skyway to the eight-stop Sky Line.</p>
+            <p>On your next visit, “Continue walk” took you back to the last solid ground under your feet. And if you rented a bike, every stand in the city kept a bay free so you could finish the ride somewhere else.</p>
+          </div>
+          <figure>
+            <img src="./assets/images/terminal.webp" loading="lazy" width="2000" height="1125" alt="A jet bridge meets a plane beneath the airport train station at dusk">
+            <figcaption>Aerodrome · From the terminal</figcaption>
+          </figure>
+        </article>
+        <article id="devlog/1.0.0">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/1.0.0" aria-label="Link to version 1.0.0">1.0.0 <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-12">12 Dec 2026</time>
+            </div>
+            <h3>The bridge to Union Market</h3>
+            <p>Rivermouth began with a view across the river. From the bridge facing Union Market, you could follow the water to Halo, take the lift up 128 metres and look back at the street you’d just walked.</p>
+            <p>The elevated train served five stations. Setting the day length to “Still” held the light while the trains kept running, so you could wait for one to enter the frame without losing the sunset.</p>
+          </div>
+          <figure>
+            <img src="./assets/images/rivermouth.webp" loading="lazy" width="2000" height="1125" alt="The footpath on the bridge facing Union Market and the downtown towers">
+            <figcaption>Union Market · The view from the bridge today</figcaption>
+          </figure>
+        </article>
+        <article id="devlog/first-frame">
+          <div>
+            <div class="dateline">
+              <a href="#devlog/first-frame" aria-label="Link to the first camera test">First test <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a>
+              <time datetime="2026-12-11">11 Dec 2026</time>
+            </div>
+            <h3>An empty frame</h3>
+            <p>The first test photograph showed only the background. The objects were there, just outside the camera’s field of view. Setting the camera position and angle fixed the shot. A new check caught framing errors before the scene rendered.</p>
+            <p>With the camera in place, the Windows build produced the same picture as the editor, pixel for pixel.</p>
+          </div>
+          <figure>
+            <img src="./assets/images/blue-hour.webp" loading="lazy" width="2000" height="1125" alt="A blue evening sky reflected between the riverbanks and the bridge">
+            <figcaption>Rivermouth today · Blue hour</figcaption>
+          </figure>
+        </article>
       </section>
 
       <section id="credits" hidden>
@@ -210,7 +292,8 @@
   <noscript>
     <style>
       .home, #panel header { display: none }
-      #panel, #downloads[hidden] { display: block !important; position: static; height: auto }
+      #panel, #downloads[hidden], #devlog[hidden] { display: block !important; position: static; height: auto }
+      #devlog { margin-top: 3em }
     </style>
     <p class="fallback"><a href="./assets/trailer.mp4">Watch the trailer</a> · Enable JavaScript for the main menu and photo album.</p>
   </noscript>

@@ -246,8 +246,18 @@ const pages = {
   viewer: ['Photo album', 'In-game photography'],
   controls: ['Controls', 'Field guide'],
   downloads: ['Downloads', 'Project / Wander'],
+  devlog: ['Developer log', 'Rivermouth'],
   credits: ['Credits', 'Project / Wander']
 };
+// Use the same Back and Escape behavior when moving between panels.
+$$('.page a[href^="#"]').forEach(link => {
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hash === location.hash) render();
+    else visit(link.hash);
+  };
+});
 function visit(hash) {
   history.pushState({wander: true}, '', hash);
   render();
@@ -290,6 +300,14 @@ function render() {
     if (view === 'album') showSheet(previous === 'viewer');
     if (view === 'viewer') viewPhoto(+id - 1);
     if (view === 'controls') showControls();
+    if (view === 'devlog' && id) {
+      const entry = document.getElementById('devlog/' + id);
+      if (entry) {
+        entry.scrollIntoView({block: 'start'});
+        entry.querySelector('.dateline a').focus({preventScroll: true});
+        document.title = entry.querySelector('h3').textContent + ' — Project Wander';
+      }
+    }
   }
   syncMotion();
   syncMusic();

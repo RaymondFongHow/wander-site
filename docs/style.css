@@ -187,7 +187,7 @@ header { border-bottom: 2px solid var(--line); padding-bottom: 2.5vh; margin-bot
 h2 { font-weight: 300; letter-spacing: -.02em; order: -1; font-size: clamp(32px, min(4.4vw,6vh), 62px); line-height: 1.15; margin-right: auto }
 .label, dt { font-weight: 500; text-transform: uppercase; letter-spacing: .13em; font-size: .83rem; color: var(--aqua) }
 .back { order: 1; color: var(--mist); padding-left: 1.2em }
-#panel:is([data-view="controls"],[data-view="downloads"]) header { position: sticky; top: -4vh; z-index: 1; background-color: var(--ink) }
+#panel:is([data-view="controls"],[data-view="downloads"],[data-view="devlog"]) header { position: sticky; top: -4vh; z-index: 1; background-color: var(--ink) }
 section { animation: rise .3s ease both }
 #trailer, #viewer { width: min(100%, 123vh); margin-inline: auto }
 #trailer video, #full-photo { width: 100%; aspect-ratio: 16/9; object-fit: contain; background-color: #041023 }
@@ -240,6 +240,74 @@ output { color: var(--sun) }
   #builds { grid-template-columns: minmax(0, 1fr); gap: 1.4em }
   #builds article + article { border-top: 1px solid var(--line); padding-top: 1.6em }
   .mac-guide { margin-top: 1em }
+}
+
+/* The log uses the line and circle from the title menu to join dated entries. */
+#devlog {
+  --inset: clamp(24px, 3vw, 46px);
+  color: #c2d8e9;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+}
+#devlog article {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.35em 6%;
+  align-items: start;
+  padding-left: var(--inset);
+  margin-left: 6px;
+  position: relative;
+  scroll-margin-top: max(96px, 13vh);
+}
+#devlog article:not(:last-child) { padding-bottom: clamp(54px, 8vh, 96px) }
+#devlog article:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: -14px;
+  width: 1px;
+  background: var(--line);
+}
+.dateline {
+  display: flex;
+  align-items: center;
+  gap: 1.35em;
+  color: var(--mist);
+  font-size: .78em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.dateline::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  left: -5px;
+  top: 9px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--aqua);
+}
+#devlog article:is(:first-child, :target) .dateline::before { background: var(--sun); border-color: var(--sun) }
+.dateline a, .log-download { display: inline-flex; align-items: center; gap: .55em; color: var(--aqua); text-decoration: none }
+.dateline a { min-height: 28px }
+.dateline a:hover, .log-download:hover { color: var(--sun); text-decoration: underline }
+#devlog h3 { margin: .38em 0 .52em; text-wrap: balance }
+#devlog p { max-width: 62ch; text-wrap: pretty }
+#devlog p + p, .log-download { margin-top: .9em }
+.log-download { font-weight: 500 }
+#devlog figure { margin-top: 6px }
+#devlog img { width: 100% }
+#devlog figcaption { font-size: .83em; letter-spacing: .025em }
+@media (max-width: 920px), (max-aspect-ratio: 4/5) {
+  #devlog article { grid-template-columns: minmax(0, 1fr) }
+  #devlog figure { margin: 0 }
+}
+@media (max-width: 420px) {
+  #devlog { --inset: 18px }
+  .dateline { gap: .9em; letter-spacing: .08em }
 }
 
 /* Three-by-two contact sheet, matching the in-game photo album. */
@@ -303,7 +371,7 @@ output { color: var(--sun) }
 @media (max-width: 540px) {
   dialog { padding: max(3vh, env(safe-area-inset-top)) 5vw max(4vh, env(safe-area-inset-bottom)) }
   .back { padding-left: 0 }
-  #panel:is([data-view="controls"],[data-view="downloads"]) header { top: -3vh }
+  #panel:is([data-view="controls"],[data-view="downloads"],[data-view="devlog"]) header { top: -3vh }
   header { margin-bottom: 3vh }
   .photo { font-size: clamp(12px,3.6vw,16px); border-width: 2px }
   .photo span { padding: .32em .46em }
@@ -315,9 +383,17 @@ output { color: var(--sun) }
   .paging button { gap: .3em }
   #trailer, #viewer { margin-block: 14vh }
 }
+@media (min-height: 551px) and (max-height: 710px) {
+  .title-screen { margin-top: 0; padding-block: 5vh 2vh }
+  #menu { margin-top: 5.5vh }
+}
+@media (max-height: 710px) and (orientation: portrait) {
+  .title-screen { padding-block: 62px 12px }
+  #menu { margin-top: 5vh }
+}
 @media (max-height: 550px) and (orientation: landscape) {
   :root { --gutter: 7vw }
-  .title-screen { --brand-width: min(36vw, 65vh); --row: max(32px, 9.3vh); padding: 4vh 0 2vh; margin: 0 }
+  .title-screen { --brand-width: min(36vw, 63vh); --row: max(31px, 9vh); padding: 4vh 0 2vh; margin: 0 }
   #menu { margin-top: 5vh }
   #menu a { font-size: max(17px, 5vh) }
   .utilities { top: 3vh }
@@ -326,7 +402,9 @@ output { color: var(--sun) }
   .place { font-size: 13px }
   #credits img { margin: 3vh auto; width: 160px }
   dialog { padding-top: 1vh }
+  #panel:is([data-view="controls"],[data-view="downloads"],[data-view="devlog"]) header { top: -1vh }
   header { margin-bottom: 3vh; padding-bottom: 0 }
+  #devlog article { scroll-margin-top: 58px }
   h2 { font-size: 24px }
   #trailer, #viewer { width: 118vh }
   .paging, .caption { margin-top: 1vh; padding-top: 0 }

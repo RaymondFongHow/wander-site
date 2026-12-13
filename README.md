@@ -1,6 +1,6 @@
 # Project Wander · Rivermouth
 
-A game website built around the view from the lake. The menu opens a 34-second trailer, a guide to the city, an interactive photo album, controls, game downloads and credits.
+A game website built around the view from the lake. The menu opens a 34-second trailer, a guide to the city, an interactive photo album, controls, game downloads, the developer log and credits.
 
 The static site lives in [docs](docs). It needs no build step or package installation. GitHub Releases hosts the game downloads separately. The website repository contains no game source or player profiles.
 
@@ -28,10 +28,18 @@ From this repository, run `python3 -m http.server 8080 --bind 127.0.0.1 --direct
 1. Prepare the distributable packages, license notices and a `SHA256SUMS.txt` file. Keep binaries out of the Pages folder. Use a new release tag for each build so older links stay valid.
 2. Attach the files to a release in this repository. State which platforms were tested and whether the builds are signed or notarized.
 3. In the `#downloads` section of [index.html](docs/index.html), update the version, links, sizes, accessibility labels, SHA-256 values and instructions. The same markup serves visitors with scripting disabled.
-4. Test the versioned links signed out. Compare the downloaded files with the original checksums and confirm that [the Mac instructions](https://support.apple.com/en-us/102445) still apply. Check the deployed page on desktop and mobile.
+4. Add an entry to the developer log. Test the versioned links signed out. Compare the downloaded files with the original checksums and confirm that [the Mac instructions](https://support.apple.com/en-us/102445) still apply. Check the deployed page on desktop and mobile.
+
+## Keep the developer log current
+
+The [developer log](https://wander.raymondfonghow.com/#devlog) is a curated history of builds and experiments. Dates follow the game repository’s records in Eastern time. Some builds were internal milestones.
+
+For each new build, check the changes and test results since the previous entry. Write a short account of what changed for players and how it was checked. Leave out private links, local paths and spoilers.
+
+Prepend an article in `#devlog` in [index.html](docs/index.html). Give it a permanent ID such as `devlog/1.3.1` and a matching link such as [#devlog/1.3.1](https://wander.raymondfonghow.com/#devlog/1.3.1). Use a dated slug for an unversioned entry. Include the date, a heading, a game capture with alt text and a caption. Keep the current download link on the newest playable entry. Check the direct link on a fresh load and test Back.
 
 ## Media and type
 
-- The lake loop, six daylight views, 12 photographs and trailer were rendered with the Project Wander engine. The trailer uses scripted in-engine camera paths, city sound effects and the original score *Glass Water*. The loop follows the title camera and blends its seam.
+- The lake loop, six daylight views, 12 photographs and trailer were rendered with the Project Wander engine. The developer log pairs current game views with historical notes and includes four frames from the 1.3.1 runway test. The trailer uses scripted in-engine camera paths, city sound effects and the original score *Glass Water*. The loop follows the title camera and blends its seam.
 - The logo and sun mark adapt the game's own artwork for the web. The menu uses Barlow Light and Regular with Medium accents. The bundled Latin WOFF2 files come from [Fontsource Barlow 5.3.1](https://www.npmjs.com/package/@fontsource/barlow/v/5.3.1), under the [SIL Open Font License 1.1](docs/assets/Barlow-OFL.txt).
 - FFmpeg encoded the video and audio, and libwebp compressed the stills. Visitors need no plugins.
