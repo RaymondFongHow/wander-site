@@ -395,6 +395,9 @@ output { color: var(--sun) }
   .paging button { gap: .3em }
   #trailer, #viewer { margin-block: 14vh }
 }
+@media (max-width: 365px) {
+  #trailer .film-prefix { display: none }
+}
 @media (min-height: 551px) and (max-height: 710px) {
   .title-screen { margin-top: 0; padding-block: 5vh 2vh }
   #menu { margin-top: 5.5vh }
